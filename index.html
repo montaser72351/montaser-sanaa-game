@@ -6958,6 +6958,7 @@ function setObjective(){
   else if(G.stage===1){G.objective=DEALER_POS;o.innerHTML="روح <span>سوق القات</span> واستلم الحقيبة من أبو يحيى";marker.visible=true}
   else if(G.stage===2){G.objective=CHECK;o.innerHTML="عدّي <span>نقطة التفتيش</span> — ادفع أو اقتحم";marker.visible=true}
   else if(G.stage===3){G.objective=SAFE;o.innerHTML="وصّل الحقيبة إلى <span>بيت الأمان</span>"+(G.wanted>0?" وافلت من الأطقم!":"");marker.visible=true}
+  else if(G.stage===4){G.objective=BAB;o.innerHTML="المهمة الثانية: خذ الظرف إلى <span>باب اليمن</span> وافلت من الأطقم!";marker.visible=true}
   else{G.objective=null;o.innerHTML="";marker.visible=false}
   if(G.objective)marker.position.set(G.objective.x,0,G.objective.z);
 }
@@ -7760,9 +7761,16 @@ function updateMission(dt){
     showLine("الحارس","وقف! وقف! يا أطقم، وراه!");
     sfx.horn();
   }
+  if(G.stage===4&&dist2d(p.x,p.z,BAB.x,BAB.z)<14){
+    var blocked2=G.wanted>=4&&G.chase.some(function(c){return dist2d(c.x,c.z,p.x,p.z)<34});
+    if(!blocked2)endGame(true);
+  }
   if(G.stage===3&&dist2d(p.x,p.z,SAFE.x,SAFE.z)<10){
     var blocked=G.wanted>=4&&G.chase.some(function(c){return dist2d(c.x,c.z,p.x,p.z)<34});
-    if(!blocked)endGame(true);
+    if(!blocked){G.stage=4;G.money+=30000;addWanted(2);sfx.cash();sfx.mission();
+      floatText(SAFE.x,5,SAFE.z,"+٣٠٬٠٠٠ ريال ✔","#8fe870");
+      showLine("مازن","وصلت الحقيبة يا صقر. خذ هذا الظرف ووصّله باب اليمن، الأطقم عرفت مكانك، لا توقف!");
+      toast("المهمة الثانية: باب اليمن");setObjective()}
   }
   /* اسم الحي الحالي */
   var dn=districtName(p.x,p.z);
