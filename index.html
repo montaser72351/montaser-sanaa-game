@@ -12390,7 +12390,7 @@ requestAnimationFrame(loop);
  document.body.appendChild(btn);
  function noura(){return LIFE_NPCS.filter(function(n){return n.id==="noura"})[0]}
  btn.addEventListener("click",function(){
-   if(!G||G.state!=="play")return;var n=noura(),r=relOf("noura"),p=G.player;
+   if(typeof G==="undefined"||!G||G.state!=="play")return;var n=noura(),r=relOf("noura"),p=G.player;
    var near=dist2d(p.x,p.z,n.x,n.z)<12, inside=LIFE.inside;
    if(LIFE.romance===0){ if(!near){toast("❤️ نورة غرب المدينة بائعة قماش، باقي "+Math.round(dist2d(p.x,p.z,n.x,n.z))+" متر — اتبع الغرب");return}
      showLine("نورة","من يوم شفتك في صنعاء وقلبي معك يا صقر ❤️");r.aff=clamp(r.aff+15,0,100);r.trust=clamp(r.trust+10,0,100);r.mem++;LIFE.romance=1; }
