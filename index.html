@@ -9533,7 +9533,12 @@ function interact(){
     showLine("نورا","بيتك دافئ يا صقر… تعال اجلس جنبي ❤️");toast("دخلت البيت 🏠❤️");return;
   }
   if(G.stage===8&&dist2d(p.x,p.z,ROOM.x+9,ROOM.z-5)<12){
-    floatText(ROOM.x+9,4.6,ROOM.z-8,"❤️❤️❤️","#ff7eb6");
+    floatText(ROOM.x+9,4.6,ROOM.z-8,"💃🕺 يرقصون ❤️","#ff7eb6");
+    var danceT=0,danceIv=setInterval(function(){danceT+=.05;
+      nouraMesh.position.y=Math.abs(Math.sin(danceT*6))*.35;
+      nouraMesh.rotation.y+=.12;playerMesh.position.y=Math.abs(Math.cos(danceT*6))*.3;
+      G.camYaw+=.01;
+      if(danceT>4){clearInterval(danceIv);nouraMesh.position.y=0;playerMesh.position.y=0}},50);
     showLine("نورا","أحبك يا صقر، من صنعاء القديمة لآخر الدنيا ❤️");
     setTimeout(function(){showLine("صقر","وأنا أحبك يا نورا، أنتِ بيتي ومدينتي ❤️")},2600);
     G.stage=9;setObjective();return;
