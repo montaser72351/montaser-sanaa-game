@@ -10901,13 +10901,12 @@ function finishMission2(){
 function interact(){
   var p=G.player;
   if(G.sitting){standMajlis();return}
-  if(G.stage>0&&typeof lifeInteract==="function"&&lifeInteract())return;
-  if(G.stage===0){G.dlg++;showDlg();return}
-  if(G.stage===3&&dist2d(p.x,p.z,SAFE.x,SAFE.z)<18){
+  if(G.stage===0&&dist2d(p.x,p.z,6,68.5)<14){G.dlg++;showDlg();return}
+  if(G.stage===3&&dist2d(p.x,p.z,SAFE.x,SAFE.z)<32){
     if(safeBlocked()){toast("افلت من الأطقم أولاً، بعدين سلّم الحقيبة!");return}
     startMission2();return;
   }
-  if(G.stage===4&&dist2d(p.x,p.z,SAFE.x,SAFE.z)<18){
+  if(G.stage===4&&dist2d(p.x,p.z,SAFE.x,SAFE.z)<32){
     if(p.car){toast("انزل من السيارة واضغط تفاعل لأخذ الظرف");return}
     G.stage=5;sfx.mission();
     floatText(SAFE.x,4.6,SAFE.z,"استلمت الظرف ✉","#f5b921");
@@ -10915,21 +10914,22 @@ function interact(){
     toast("المهمة الثانية: باب اليمن");
     setObjective();return;
   }
-  if(G.stage===5&&dist2d(p.x,p.z,BAB.x+15,0)<18){
+  if(G.stage===5&&dist2d(p.x,p.z,BAB.x+15,0)<32){
     if(safeBlocked()){toast("افلت من الأطقم أولاً، بعدين سلّم الظرف!");return}
     finishMission2();return;
   }
+  if(typeof lifeInteract==="function"&&lifeInteract())return;
   if(sideInteract())return;
   if(!p.car&&Math.abs(p.x-BAQALA.x)<19&&Math.abs(p.z-BAQALA.z)<16){openShop("baqala");return}
   if(!p.car&&dist2d(p.x,p.z,QAT_SELLER.x,QAT_SELLER.z)<7){openShop("qat");return}
   if(!p.car&&Math.abs(p.x-MAJLIS.x)<18&&Math.abs(p.z-MAJLIS.z)<15){sitMajlis();return}
-  if(G.stage===1&&dist2d(p.x,p.z,DEALER_POS.x,DEALER_POS.z)<6.5&&!p.car){
+  if(G.stage===1&&dist2d(p.x,p.z,DEALER_POS.x,DEALER_POS.z)<16&&!p.car){
     G.stage=2;G.money+=50000;sfx.cash();sfx.mission();
     floatText(DEALER_POS.x,4.4,DEALER_POS.z,"+٥٠٬٠٠٠ ريال 💼","#8fe870");
     speak("dealerGive",{priority:3,mesh:dealerMesh});
     setObjective();return;
   }
-  if(G.stage===2&&dist2d(p.x,p.z,CHECK.x,CHECK.z)<17){
+  if(G.stage===2&&dist2d(p.x,p.z,CHECK.x,CHECK.z)<30){
     G.bribeCost=bribeCostFor();
     $("choiceText").textContent="الحارس: «وقف! وين رايح بهذي الحقيبة؟ … "+fmt(G.bribeCost)+
       " ريال ونعدّيك، ولا نفتّش السيارة كلها.»"+
@@ -11479,9 +11479,9 @@ function updateMission(dt){
       txt="اضغط <b>تفاعل / E</b> لشراء القات 🌿";
     else if(!p.car&&Math.abs(p.x-MAJLIS.x)<18&&Math.abs(p.z-MAJLIS.z)<15)
       txt="اضغط <b>تفاعل / E</b> للجلوس والتخزين في المجلس";
-    else if(G.stage===1&&dist2d(p.x,p.z,DEALER_POS.x,DEALER_POS.z)<6.5&&!p.car)
+    else if(G.stage===1&&dist2d(p.x,p.z,DEALER_POS.x,DEALER_POS.z)<16&&!p.car)
       txt="اضغط <b>تفاعل / E</b> لاستلام الحقيبة";
-    else if(G.stage===2&&dist2d(p.x,p.z,CHECK.x,CHECK.z)<17)
+    else if(G.stage===2&&dist2d(p.x,p.z,CHECK.x,CHECK.z)<30)
       txt="اضغط <b>تفاعل / E</b> للتفاوض — أو اقتحم بالسرعة!";
     else if(G.stage===3&&dist2d(p.x,p.z,SAFE.x,SAFE.z)<20)
       txt=safeBlocked()?"الأطقم قريبة! <b>افلت منهم</b> أولاً بعدين سلّم الحقيبة"
@@ -12102,7 +12102,7 @@ function lifeInteract(){
    G.money+=LIFE.job.pay;LIFE.jobsDone++;sfx.cash();sfx.mission&&sfx.mission();
    toast("✔ خلصت الشغلانة +"+fmt(LIFE.job.pay)+" ريال");lifeMsg("💼 استلمت "+fmt(LIFE.job.pay)+" ريال من شغلانة.");
    LIFE.job=null;saveProgress(true);return true}
- var spot=null;lifeSpots().forEach(function(s){if(dist2d(p.x,p.z,s.x,s.z)<3.4)spot=s});
+ var spot=null;lifeSpots().forEach(function(s){if(dist2d(p.x,p.z,s.x,s.z)<8)spot=s});
  if(spot){
    if(spot.id==="doorOut"){p.x=HOUSE.ix;p.z=HOUSE.iz+6.4;LIFE.inside=true;toast("🏠 بيتك يا صقر — مجلس ومطبخ وسرير");}
    else if(spot.id==="doorIn"){p.x=HOUSE.x;p.z=HOUSE.z-2.6;LIFE.inside=false;toast("خرجت للحارة");}
@@ -12397,7 +12397,10 @@ requestAnimationFrame(loop);
    else if(LIFE.romance===1){ if(!near){toast("❤️ ارجع لنورة واحضنها");return}
      floatText(n.x,4.6,n.z,"🤗 حضن ❤️","#ff7eb6");showLine("صقر","صنعاء كلها ما تسوى عندي ضحكتك يا نورة ❤️");
      r.aff=clamp(r.aff+15,0,100);r.mem++;LIFE.romance=2;toast("❤️ خذ نورة لبيت صقر وادخلا"); }
-   else if(LIFE.romance===2){ if(!inside){toast("❤️ ادخل بيت صقر أول، وبعدها اضغط ❤️");return}
+   else if(LIFE.romance===2){ if(!inside){
+     if(dist2d(p.x,p.z,HOUSE.x,HOUSE.z)<16||dist2d(p.x,p.z,SAFE.x,SAFE.z)<24){
+       p.x=HOUSE.ix;p.z=HOUSE.iz+6.4;LIFE.inside=true;toast("🏠 دخلت البيت مع نورة ❤️ اضغط ❤️ للرقص");saveProgress(true);return}
+     toast("❤️ روح بيت صقر في الحارة واضغط ❤️ عند الباب");return}
      n.mesh.position.set(HOUSE.ix+3,0,HOUSE.iz+2);
      floatText(HOUSE.ix,4.6,HOUSE.iz,"💃🕺 يرقصون ❤️","#ff7eb6");
      showLine("نورة","أحبك يا صقر، من صنعاء القديمة لآخر الدنيا ❤️");
