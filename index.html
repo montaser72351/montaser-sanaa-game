@@ -215,6 +215,7 @@
     <h1 id="title">صنعاء: <em>خط النار</em></h1>
     <div id="subtitle">SANA'A: LINE OF FIRE — عالم مفتوح من باب اليمن إلى حدة، ليلًا ونهارًا</div>
     <button class="mbtn primary" id="btnStart">▶ ابدأ اللعبة</button>
+    <button class="mbtn" id="btnFree">🌍 عالم مفتوح حر — بدون مهام</button>
     <button class="mbtn" id="btnMenuFull">⛶ ملء الشاشة بالعرض</button>
     <button class="mbtn" id="btnQuality">🎨 الجرافيكس: تلقائي</button>
     <button class="mbtn" id="btnControls">عناصر التحكم</button>
@@ -9273,6 +9274,12 @@ $("btnStart").addEventListener("click",function(){
   $("hud").classList.remove("hidden");
   G.state="play";G.stage=0;G.dlg=0;setObjective();showDlg();
   sfx.mission();
+});
+$("btnFree").addEventListener("click",function(){
+  goFullscreen(false);initAudio();snapCamera();
+  $("menu").classList.add("hidden");$("hud").classList.remove("hidden");
+  G.state="play";G.stage=6;G.money=100000;setObjective();
+  toast("🌍 عالم مفتوح حر: روح وين ما تبغى، نورا عند بقالة النور ❤️");sfx.mission();
 });
 $("btnRestart").addEventListener("click",function(){location.reload()});
 
