@@ -6866,6 +6866,9 @@ var DEALER_POS={x:MARKET.x+8,z:MARKET.z+2};
 dealerMesh.position.set(DEALER_POS.x,0,DEALER_POS.z);
 dealerMesh.rotation.y=Math.PI*.75;
 mazenMesh.position.set(6,0,68.5);mazenMesh.rotation.y=2.6;
+var safeMesh=buildPerson({thobe:0x2e5c46,head:0xf3e8d2,vest:0x243b2a});
+var SAFE_DOOR={x:SAFE.x-19,z:SAFE.z};
+safeMesh.position.set(SAFE_DOOR.x,0,SAFE_DOOR.z);safeMesh.rotation.y=-Math.PI/2;scene.add(safeMesh);
 var shopkeeperMesh=buildPerson({thobe:0xd9e6f0,head:0xf3e8d2,jacket:0x1e3a5c});
 shopkeeperMesh.position.set(BAQALA.x+9.8,0,BAQALA.z);shopkeeperMesh.rotation.y=Math.PI/2;
 var qatSellerMesh=buildPerson({thobe:0xcfe0c0,head:0x2e7d4f});
@@ -6957,7 +6960,7 @@ function setObjective(){
   if(G.stage===0){G.objective=null;o.innerHTML="اسمع كلام <span>مازن</span>";marker.visible=false}
   else if(G.stage===1){G.objective=DEALER_POS;o.innerHTML="روح <span>سوق القات</span> واستلم الحقيبة من أبو يحيى";marker.visible=true}
   else if(G.stage===2){G.objective=CHECK;o.innerHTML="عدّي <span>نقطة التفتيش</span> — ادفع أو اقتحم";marker.visible=true}
-  else if(G.stage===3){G.objective=SAFE;o.innerHTML="وصّل الحقيبة إلى <span>بيت الأمان</span>"+(G.wanted>0?" وافلت من الأطقم!":"");marker.visible=true}
+  else if(G.stage===3){G.objective=SAFE_DOOR;o.innerHTML="وصّل الحقيبة إلى <span>بيت الأمان</span>"+(G.wanted>0?" وافلت من الأطقم!":"");marker.visible=true}
   else if(G.stage===4){G.objective=BAB;o.innerHTML="المهمة الثانية: خذ الظرف إلى <span>باب اليمن</span> وافلت من الأطقم!";marker.visible=true}
   else{G.objective=null;o.innerHTML="";marker.visible=false}
   if(G.objective)marker.position.set(G.objective.x,0,G.objective.z);
@@ -7765,11 +7768,11 @@ function updateMission(dt){
     var blocked2=G.wanted>=4&&G.chase.some(function(c){return dist2d(c.x,c.z,p.x,p.z)<34});
     if(!blocked2)endGame(true);
   }
-  if(G.stage===3&&dist2d(p.x,p.z,SAFE.x,SAFE.z)<10){
+  if(G.stage===3&&dist2d(p.x,p.z,SAFE_DOOR.x,SAFE_DOOR.z)<9){
     var blocked=G.wanted>=4&&G.chase.some(function(c){return dist2d(c.x,c.z,p.x,p.z)<34});
     if(!blocked){G.stage=4;G.money+=30000;addWanted(2);sfx.cash();sfx.mission();
       floatText(SAFE.x,5,SAFE.z,"+٣٠٬٠٠٠ ريال ✔","#8fe870");
-      showLine("مازن","وصلت الحقيبة يا صقر. خذ هذا الظرف ووصّله باب اليمن، الأطقم عرفت مكانك، لا توقف!");
+      showLine("رجل بيت الأمان","وصلت الحقيبة يا صقر، خذ أجرك. خذ هذا الظرف ووصّله باب اليمن، الأطقم عرفت مكانك، لا توقف!");
       toast("المهمة الثانية: باب اليمن");setObjective()}
   }
   /* اسم الحي الحالي */
