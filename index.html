@@ -6927,7 +6927,7 @@ var DEALER_POS={x:MARKET.x+8,z:MARKET.z+2};
 dealerMesh.position.set(DEALER_POS.x,0,DEALER_POS.z);
 dealerMesh.rotation.y=Math.PI*.75;
 mazenMesh.position.set(6,0,68.5);mazenMesh.rotation.y=2.6;
-var nouraMesh=buildPerson({thobe:0xc23b6e,head:0x2a1a12});nouraMesh.position.set(BAQALA.x+14,0,BAQALA.z);nouraMesh.rotation.y=-Math.PI/2;
+var nouraMesh=buildPerson({thobe:0xc23b6e,head:0x2a1a12});nouraMesh.position.set(BAQALA.x,0,BAQALA.z+22);nouraMesh.rotation.y=-Math.PI/2;
 var ROOM={x:272,z:272};
 (function buildRoom(){var wall=new THREE.MeshStandardMaterial({color:0xe8d8c0,roughness:.9});
  var pink=new THREE.MeshStandardMaterial({color:0xc23b6e,roughness:.8});
@@ -7038,7 +7038,7 @@ function setObjective(){
   else if(G.stage===3){G.objective=SAFE;o.innerHTML="وصّل الحقيبة إلى <span>بيت الأمان</span>"+(G.wanted>0?" وافلت من الأطقم!":"");marker.visible=true}
   else if(G.stage===4){G.objective=SAFE;o.innerHTML="المهمة الثانية: خذ <span>الظرف</span> من باب بيت الأمان";marker.visible=true}
   else if(G.stage===5){G.objective={x:BAB.x+15,z:0};o.innerHTML="وصّل الظرف إلى <span>باب اليمن</span>"+(G.wanted>0?" وافلت من الأطقم!":"");marker.visible=true}
-  else if(G.stage===6){G.objective={x:BAQALA.x+14,z:BAQALA.z};o.innerHTML="روح قابل <span>نورا</span> عند بقالة النور ❤️";marker.visible=true}
+  else if(G.stage===6){G.objective={x:BAQALA.x,z:BAQALA.z+22};o.innerHTML="روح قابل <span>نورا</span> عند بقالة النور ❤️";marker.visible=true}
   else if(G.stage===7){G.objective=SAFE;o.innerHTML="❤️ خذ <span>نورا</span> إلى بيت الأمان وادخل البيت";marker.visible=true}
   else if(G.stage===8){G.objective={x:ROOM.x+9,z:ROOM.z-5};o.innerHTML="❤️ اجلس مع <span>نورا</span> في الغرفة واضغط تفاعل";marker.visible=true}
   else if(G.stage===9){G.objective=null;o.innerHTML="❤️ <span>نورا معك</span> — تجوّل في صنعاء بحرية، واضغط تفاعل عند الباب للخروج";marker.visible=false}
@@ -9554,9 +9554,9 @@ function interact(){
     p.x=SAFE.x-20;p.z=SAFE.z;nouraMesh.position.set(SAFE.x-17,0,SAFE.z+3);
     toast("خرجت من البيت 🏠");snapCamera();return;
   }
-  if(G.stage===6&&dist2d(p.x,p.z,BAQALA.x+14,BAQALA.z)<10){
+  if(G.stage===6&&dist2d(p.x,p.z,BAQALA.x,BAQALA.z+22)<10){
     if(p.car){toast("انزل من السيارة وكلم نورا ❤️");return}
-    floatText(BAQALA.x+14,4.6,BAQALA.z,"❤️ نورا وصقر ❤️","#ff7eb6");
+    floatText(BAQALA.x,4.6,BAQALA.z+22,"❤️ نورا وصقر ❤️","#ff7eb6");
     var hugT=0,hugIv=setInterval(function(){hugT+=.05;
       nouraMesh.position.x+=(p.x-nouraMesh.position.x)*.12;
       nouraMesh.position.z+=(p.z-nouraMesh.position.z)*.12;
