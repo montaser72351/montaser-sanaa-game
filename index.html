@@ -225,7 +225,7 @@
   #lifeBox{background:rgba(24,16,8,.97);border:2px solid var(--gold);border-radius:18px;box-shadow:0 10px 32px rgba(0,0,0,.6);width:min(560px,92vw);max-height:86vh;overflow:auto;padding:16px;text-align:center}
   .lifeBtn{display:block;width:100%;min-height:52px;margin:8px 0;font-size:17px;background:#3a2a16;color:#fff;border:2px solid var(--line);border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.5);touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}
   .lifeBtn:active{background:rgba(245,185,33,.85);color:#1c1206}
-</style>
+canvas{filter:saturate(1.25) contrast(1.08) brightness(1.05)}</style>
 </head>
 <body>
 <div id="stage">
@@ -5427,9 +5427,9 @@ function fitRenderer(){
 }
 fitRenderer();
 renderer.shadowMap.enabled=QUALITY.eff()!=="low";
-renderer.shadowMap.type=THREE.PCFShadowMap;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.15;
+renderer.toneMappingExposure=1.32;
 if("outputColorSpace" in renderer&&THREE.SRGBColorSpace)renderer.outputColorSpace=THREE.SRGBColorSpace;
 stage.insertBefore(renderer.domElement,stage.firstChild);
 renderer.domElement.addEventListener("webglcontextlost",function(e){
