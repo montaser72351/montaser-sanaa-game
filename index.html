@@ -6927,6 +6927,21 @@ dealerMesh.position.set(DEALER_POS.x,0,DEALER_POS.z);
 dealerMesh.rotation.y=Math.PI*.75;
 mazenMesh.position.set(6,0,68.5);mazenMesh.rotation.y=2.6;
 var nouraMesh=buildPerson({thobe:0xc23b6e,head:0x2a1a12});nouraMesh.position.set(BAQALA.x+14,0,BAQALA.z);nouraMesh.rotation.y=-Math.PI/2;
+var ROOM={x:272,z:272};
+(function buildRoom(){var wall=new THREE.MeshStandardMaterial({color:0xe8d8c0,roughness:.9});
+ var pink=new THREE.MeshStandardMaterial({color:0xc23b6e,roughness:.8});
+ var wood=new THREE.MeshStandardMaterial({color:0x6b4423,roughness:.85});
+ box(34,.4,28,wood,ROOM.x,.2,ROOM.z,scene);
+ box(34,9,.6,wall,ROOM.x,4.5,ROOM.z-14,scene);box(34,9,.6,wall,ROOM.x,4.5,ROOM.z+14,scene);
+ box(.6,9,28,wall,ROOM.x-17,4.5,ROOM.z,scene);box(.6,9,28,wall,ROOM.x+17,4.5,ROOM.z,scene);
+ box(10,1.6,6,pink,ROOM.x+9,1,ROOM.z-8,scene); /* سرير */
+ box(10,2.6,.6,wood,ROOM.x+9,1.6,ROOM.z-11.2,scene);
+ box(8,1.4,3,pink,ROOM.x-9,1,ROOM.z-9,scene); /* كنبة */
+ box(5,.3,3,wood,ROOM.x-9,1.1,ROOM.z-4,scene);
+ var lamp=new THREE.PointLight(0xffb6c9,60,45);lamp.position.set(ROOM.x,7,ROOM.z);scene.add(lamp);
+ addCollider(ROOM.x,ROOM.z-14,17,.5);addCollider(ROOM.x,ROOM.z+14,17,.5);
+ addCollider(ROOM.x-17,ROOM.z,.5,14);addCollider(ROOM.x+17,ROOM.z,.5,14);
+})();
 var shopkeeperMesh=buildPerson({thobe:0xd9e6f0,head:0xf3e8d2,jacket:0x1e3a5c});
 shopkeeperMesh.position.set(BAQALA.x+9.8,0,BAQALA.z);shopkeeperMesh.rotation.y=Math.PI/2;
 var qatSellerMesh=buildPerson({thobe:0xcfe0c0,head:0x2e7d4f});
@@ -7023,7 +7038,9 @@ function setObjective(){
   else if(G.stage===4){G.objective=SAFE;o.innerHTML="المهمة الثانية: خذ <span>الظرف</span> من باب بيت الأمان";marker.visible=true}
   else if(G.stage===5){G.objective={x:BAB.x+15,z:0};o.innerHTML="وصّل الظرف إلى <span>باب اليمن</span>"+(G.wanted>0?" وافلت من الأطقم!":"");marker.visible=true}
   else if(G.stage===6){G.objective={x:BAQALA.x+14,z:BAQALA.z};o.innerHTML="روح قابل <span>نورا</span> عند بقالة النور ❤️";marker.visible=true}
-  else if(G.stage===7){G.objective=null;o.innerHTML="❤️ <span>نورا معك</span> — تجوّل في صنعاء بحرية";marker.visible=false}
+  else if(G.stage===7){G.objective=SAFE;o.innerHTML="❤️ خذ <span>نورا</span> إلى بيت الأمان وادخل البيت";marker.visible=true}
+  else if(G.stage===8){G.objective={x:ROOM.x+9,z:ROOM.z-5};o.innerHTML="❤️ اجلس مع <span>نورا</span> في الغرفة واضغط تفاعل";marker.visible=true}
+  else if(G.stage===9){G.objective=null;o.innerHTML="❤️ <span>نورا معك</span> — تجوّل في صنعاء بحرية، واضغط تفاعل عند الباب للخروج";marker.visible=false}
   else{G.objective=null;o.innerHTML="";marker.visible=false}
   if(G.objective)marker.position.set(G.objective.x,0,G.objective.z);
 }
@@ -9509,6 +9526,22 @@ function interact(){
   var p=G.player;
   if(G.sitting){standMajlis();return}
   if(G.stage===0){G.dlg++;showDlg();return}
+  if(G.stage===7&&dist2d(p.x,p.z,SAFE.x,SAFE.z)<20){
+    if(p.car){toast("انزل من السيارة وادخل البيت مع نورا ❤️");return}
+    p.x=ROOM.x-12;p.z=ROOM.z+8;nouraMesh.position.set(ROOM.x-9,0,ROOM.z+8);
+    G.stage=8;setObjective();snapCamera();
+    showLine("نورا","بيتك دافئ يا صقر… تعال اجلس جنبي ❤️");toast("دخلت البيت 🏠❤️");return;
+  }
+  if(G.stage===8&&dist2d(p.x,p.z,ROOM.x+9,ROOM.z-5)<12){
+    floatText(ROOM.x+9,4.6,ROOM.z-8,"❤️❤️❤️","#ff7eb6");
+    showLine("نورا","أحبك يا صقر، من صنعاء القديمة لآخر الدنيا ❤️");
+    setTimeout(function(){showLine("صقر","وأنا أحبك يا نورا، أنتِ بيتي ومدينتي ❤️")},2600);
+    G.stage=9;setObjective();return;
+  }
+  if(G.stage===9&&dist2d(p.x,p.z,ROOM.x-12,ROOM.z+8)<8){
+    p.x=SAFE.x-20;p.z=SAFE.z;nouraMesh.position.set(SAFE.x-17,0,SAFE.z+3);
+    toast("خرجت من البيت 🏠");snapCamera();return;
+  }
   if(G.stage===6&&dist2d(p.x,p.z,BAQALA.x+14,BAQALA.z)<10){
     if(p.car){toast("انزل من السيارة وكلم نورا ❤️");return}
     floatText(BAQALA.x+14,4.6,BAQALA.z,"❤️ نورا وصقر ❤️","#ff7eb6");
@@ -9922,7 +9955,7 @@ function districtName(x,z){
 }
 function updateMission(dt){
   var p=G.player;
-  if(G.stage===7&&nouraMesh){var nd=dist2d(nouraMesh.position.x,nouraMesh.position.z,p.x,p.z);
+  if((G.stage===7||G.stage===9)&&nouraMesh){var nd=dist2d(nouraMesh.position.x,nouraMesh.position.z,p.x,p.z);
     if(nd>3.2){var na=Math.atan2(p.z-nouraMesh.position.z,p.x-nouraMesh.position.x);
       var nsp=p.car?0:Math.min(7,nd*1.4);
       nouraMesh.position.x+=Math.cos(na)*nsp*dt;nouraMesh.position.z+=Math.sin(na)*nsp*dt;
